@@ -27,6 +27,7 @@ export enum Setting {
   SHOW_COORDS = "showCoords",
   SHOW_SCRUBBER = "showScrubber",
   SHOW_SCOREBOARD = "showScoreboard",
+  SHOW_SHOUTS = "showShouts",
   THEME = "theme",
   TITLE = "title",
   TURN = "turn"
@@ -48,6 +49,7 @@ export type Settings = {
   showCoords: boolean;
   showScrubber: boolean;
   showScoreboard: boolean;
+  showShouts: boolean;
   theme: Theme;
   title: string;
   turn: number;
@@ -64,6 +66,7 @@ export function getDefaultSettings(): Settings {
     showCoords: false,
     showScrubber: false,
     showScoreboard: true,
+    showShouts: false,
     theme: Theme.SYSTEM,
     title: "",
     turn: 0
@@ -102,6 +105,14 @@ showScrubber.subscribe((value: boolean) => {
   toLocalStorage(Setting.SHOW_SCRUBBER, value);
 });
 
+// Show Shouts
+export const showShouts = writable<boolean>(
+  fromLocalStorage(Setting.SHOW_SHOUTS, getDefaultSettings().showShouts)
+);
+showShouts.subscribe((value: boolean) => {
+  toLocalStorage(Setting.SHOW_SHOUTS, value);
+});
+
 // Theme
 export const theme = writable<Theme>(fromLocalStorage(Setting.THEME, getDefaultSettings().theme));
 theme.subscribe((value: Theme) => {
@@ -120,6 +131,7 @@ export function loadSettingsWithURLOverrides(url: URL): Settings {
     fps: getIntFromURL(url, Setting.FPS, get(fps)),
     showCoords: getBoolFromURL(url, Setting.SHOW_COORDS, get(showCoords)),
     showScrubber: getBoolFromURL(url, Setting.SHOW_SCRUBBER, get(showScrubber)),
+    showShouts: getBoolFromURL(url, Setting.SHOW_SHOUTS, get(showShouts)),
     theme: getStringFromURL(url, Setting.THEME, get(theme)) as Theme,
     // URL param controlled
     engine: getStringFromURL(url, Setting.ENGINE, defaults.engine),
