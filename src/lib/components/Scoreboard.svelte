@@ -3,6 +3,8 @@
   import { playbackState } from "$lib/playback/stores";
   import type { Elimination } from "$lib/playback/types";
 
+  export let showShouts: boolean;
+
   // We sort snakes by elimination state, then lowercase name alphabetical
   $: sortedSnakes = $playbackState
     ? [...$playbackState.frame.snakes].sort((a, b) => {
@@ -62,6 +64,7 @@
   </div>
 
   {#each sortedSnakes as snake}
+    {@const shout = showShouts ? $playbackState.shouts[snake.id] : undefined}
     <div
       class="p-2 cursor-pointer rounded-sm border-solid border-2 border-transparent hover:border-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800"
       class:eliminated={snake.isEliminated}
@@ -74,7 +77,11 @@
         <p class="ps-4 text-right">{snake.length}</p>
       </div>
       <div class="flex flex-row text-xs">
-        <p class="grow truncate">by {snake.author}</p>
+        <p class={shout ? "truncate" : "grow truncate"}>by {snake.author}</p>
+        {#if shout}
+          <!-- No width of its own: a shout gets the room the author leaves and is cut off there -->
+          <p class="w-0 grow px-2 italic truncate" title={shout}>{shout}</p>
+        {/if}
         <p class="text-right">{snake.latency ? `${snake.latency}ms` : ""}</p>
       </div>
 

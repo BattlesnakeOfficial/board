@@ -121,7 +121,7 @@
       </div>
       {#if settings.showScoreboard}
         <div class="basis-full md:basis-[45%] order-first p-2 md:order-last">
-          <Scoreboard />
+          <Scoreboard showShouts={settings.showShouts} />
         </div>
       {/if}
     </div>

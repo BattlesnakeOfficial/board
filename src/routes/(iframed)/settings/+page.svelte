@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { autoplay, fps, showCoords, showScrubber, theme } from "$lib/settings/stores";
+  import { autoplay, fps, showCoords, showScrubber, showShouts, theme } from "$lib/settings/stores";
 
   const playbackSpeedOptions = [
     { value: 2, text: "Slow" },
@@ -62,6 +62,14 @@
       <span class="font-bold mx-2">Scrub Bar</span>
     </label>
     <p class="text-sm">Show a scrubbable progress bar under the game board.</p>
+  </div>
+
+  <div class="mb-4">
+    <label class="inline-flex items-center">
+      <input type="checkbox" bind:checked={$showShouts} />
+      <span class="font-bold mx-2">Shouts</span>
+    </label>
+    <p class="text-sm">Show what snakes shout on the scoreboard.</p>
   </div>
 
   <p><a on:click={navigateBack} href="/">Back</a></p>

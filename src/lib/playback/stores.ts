@@ -4,6 +4,7 @@ import { type Settings, getDefaultSettings } from "$lib/settings/stores";
 
 import { startPlayback, stopPlayback } from "./animation";
 import { fetchGame } from "./engine";
+import { latestShouts } from "./shouts";
 import { type Frame, PlaybackMode, type PlaybackState } from "./types";
 
 const AUTOPLAY_DELAY_MS = 250;
@@ -33,6 +34,7 @@ const setCurrentFrame = (index: number) => {
     if ($state) {
       currentFrameIndex = clampedIndex;
       $state.frame = newFrame;
+      $state.shouts = latestShouts(frames, clampedIndex);
 
       if ($state.frame.isFinalFrame && $state.mode == PlaybackMode.PLAYING) {
         stopPlayback();
@@ -140,7 +142,8 @@ const onFrameLoad = (frame: Frame) => {
     writableState.set({
       frame: frame,
       mode: PlaybackMode.PAUSED,
-      finalFrame: null
+      finalFrame: null,
+      shouts: {}
     });
 
     setCurrentFrame(settings.turn);

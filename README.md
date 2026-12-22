@@ -33,6 +33,7 @@ These values are configurable in the UI and persisted in local storage. They can
 - `autoplay: boolean` - Start playback as soon as game is loaded. Defaults to false.
 - `fps: number` - Playback speed, defined in 'frames per second'. Defaults to 6.
 - `showCoords: boolean` - Display coordinates on game board. Defaults to false.
+- `showShouts: boolean` - Display snake shouts on scoreboard. Defaults to false.
 - `theme: string` - Display theme. Defaults to 'system'.
 
 ### Other Settings

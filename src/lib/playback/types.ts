@@ -18,6 +18,7 @@ export type Snake = {
   tail: string;
   health: number;
   latency: number;
+  shout: string;
   body: Point[];
   length: number;
   elimination: Elimination | null;
@@ -42,10 +43,14 @@ export enum PlaybackMode {
 
 export type PlaybackHandler = () => void;
 
+// What snakes have to say as of a given frame, keyed by snake ID
+export type Shouts = { [snakeID: string]: string };
+
 export type PlaybackState = {
   frame: Frame;
   mode: PlaybackMode;
   finalFrame: null | Frame;
+  shouts: Shouts;
 };
 
 // We're lenient with typing data that's received from the game engine
@@ -72,6 +77,7 @@ export function engineEventToFrame(
       // Frame specific
       health: engineSnake.Health,
       latency: engineSnake.Latency,
+      shout: engineSnake.Shout ?? "",
       body: engineSnake.Body.map(engineCoordsToPoint),
       length: engineSnake.Body.length,
       elimination: engineSnake.Death
